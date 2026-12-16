@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Элиас Сандквист — биохимик, который сказал «нет»</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef2f2;--card:#fff;--ink:#1f2c38;--mute:#5b6d79;--red:#94332a;--house:#8c2f23;--green:#2f5a4c;--gold:#e8b84a;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121c27;--card:#1b2835;--ink:#e3eaee;--mute:#9db0bd;--red:#e0796a;--house:#5e241d;--green:#8fbfae;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121c27;--card:#1b2835;--ink:#e3eaee;--mute:#9db0bd;--red:#e0796a;--house:#5e241d;--green:#8fbfae;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.08rem/1.8 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,nav,button,aside,.lead-meta{font-family:Jost,system-ui,sans-serif}
+header{background:var(--house);color:#fff;position:relative;overflow:hidden;border-bottom:10px solid #f7f7f2}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wrap{max-width:1040px;margin:auto;padding:0 22px;position:relative}
+.tools{display:flex;gap:8px;justify-content:flex-end;padding-top:16px}
+button{font-size:.95rem;cursor:pointer;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:6px 16px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:clamp(3.2rem,13vw,7rem);font-weight:500;line-height:.98;margin:56px 0 20px}
+header .lead{font-size:1.25rem;font-style:italic;max-width:34ch}
+.lead-meta{padding:8px 0 48px;opacity:.85}
+.band{height:30px;background:var(--red);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2013%2013%27%3E%3Cpath%20d%3D%27M6%201h1v1h-1zM2%202h1v1h-1zM3%202h1v1h-1zM6%202h1v1h-1zM9%202h1v1h-1zM10%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM6%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM4%205h1v1h-1zM8%205h1v1h-1zM1%206h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM4%207h1v1h-1zM8%207h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM5%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM4%209h1v1h-1zM6%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM6%2010h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM6%2011h1v1h-1z%27/%3E%3C/svg%3E") 0 50%/30px 30px repeat-x;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2013%2013%27%3E%3Cpath%20d%3D%27M6%201h1v1h-1zM2%202h1v1h-1zM3%202h1v1h-1zM6%202h1v1h-1zM9%202h1v1h-1zM10%202h1v1h-1zM2%203h1v1h-1zM3%203h1v1h-1zM4%203h1v1h-1zM6%203h1v1h-1zM8%203h1v1h-1zM9%203h1v1h-1zM10%203h1v1h-1zM3%204h1v1h-1zM4%204h1v1h-1zM5%204h1v1h-1zM7%204h1v1h-1zM8%204h1v1h-1zM9%204h1v1h-1zM4%205h1v1h-1zM8%205h1v1h-1zM1%206h1v1h-1zM2%206h1v1h-1zM3%206h1v1h-1zM9%206h1v1h-1zM10%206h1v1h-1zM11%206h1v1h-1zM4%207h1v1h-1zM8%207h1v1h-1zM3%208h1v1h-1zM4%208h1v1h-1zM5%208h1v1h-1zM7%208h1v1h-1zM8%208h1v1h-1zM9%208h1v1h-1zM2%209h1v1h-1zM3%209h1v1h-1zM4%209h1v1h-1zM6%209h1v1h-1zM8%209h1v1h-1zM9%209h1v1h-1zM10%209h1v1h-1zM2%2010h1v1h-1zM3%2010h1v1h-1zM6%2010h1v1h-1zM9%2010h1v1h-1zM10%2010h1v1h-1zM6%2011h1v1h-1z%27/%3E%3C/svg%3E") 0 50%/30px 30px repeat-x;margin:14px 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid #8884}
+nav div{display:flex;justify-content:center;gap:8px;padding:10px}
+nav a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);text-decoration:none}
+nav a.on{background:var(--green);color:var(--bg)}
+#bar{position:absolute;left:0;bottom:-2px;height:3px;background:var(--gold);width:0}
+main{display:grid;gap:40px;padding-top:36px;padding-bottom:50px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 280px}aside{position:sticky;top:90px;align-self:start}}
+h2{font-weight:500;font-size:1.9rem;line-height:1.25;color:var(--red);margin:44px 0 12px}
+section:first-child h2{margin-top:0}
+.dropcap::first-letter{float:left;font:500 4.2rem/.9 Jost,sans-serif;padding:4px 10px 0 0;color:var(--red)}
+em{color:var(--green);font-style:normal;font-weight:600}
+blockquote{margin:44px 0 0;font-size:1.6rem;font-style:italic;line-height:1.45;border-left:6px solid var(--gold);padding-left:20px}
+blockquote footer{font-size:.95rem;color:var(--mute);margin-top:10px}
+.demo,details{background:var(--card);border-radius:14px;padding:20px;border-top:6px solid var(--green)}
+.demo{margin-top:36px;text-align:center}.demo h3{margin:0;font-weight:500}
+#crowd{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:6px}
+#crowd span{border-radius:8px;padding:8px 2px;background:#8882;font:500 .85rem Jost,sans-serif;transition:background .5s,transform .5s}
+#crowd span.free{background:var(--gold);color:#1f2c38;transform:translateY(-3px)}
+.demo button{color:var(--green);font-weight:500}
+#fx{display:flex;justify-content:center;align-items:center;gap:12px;height:76px;padding-top:18px;color:var(--green);font:500 1.15rem Jost,sans-serif}
+#flask{position:relative;display:inline-block;font-size:2.4rem;line-height:1}
+#flask.boil{animation:shake .18s linear infinite}
+#flask i{position:absolute;top:0;border:2px solid var(--green);border-radius:50%;animation:rise .9s ease-out both}
+@keyframes rise{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+@keyframes shake{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+summary{cursor:pointer;font:500 1.2rem Jost,sans-serif}
+dl{font-size:.95rem;line-height:1.5}dt{color:var(--mute);margin-top:12px}dd{margin:0}
+.note{font-size:.9rem;color:var(--mute)}
+body>footer{text-align:center;color:var(--mute);font-size:.85rem;padding:0 20px 30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><canvas></canvas><div class="wrap">
+<div class="tools"><button id="snow"></button><button id="theme"></button></div>
+<h1>Элиас<br>Сандквист</h1>
+<p class="lead">Биохимик, который однажды помог государству — и потратил десять лет, чтобы исправить эту ошибку.</p>
+<p class="lead-meta">51 год, Уппсала. Молекулярная биохимия.</p>
+</div></header>
+<div class="band"></div>
+<nav aria-label="Главы"><div><a href="#g1">I</a><a href="#g2">II</a><a href="#g3">III</a><a href="#g4">IV</a><a href="#g5">V</a></div><span id="bar"></span></nav>
+<main class="wrap"><article>
+
+    <section id="g1">
+      <h2>I. Человек из Уппсалы</h2>
+      <p class="dropcap">Элиас Сандквист родился в семье школьного учителя и аптекаря в тихой Уппсале. С детства он любил две вещи: разбирать мир на мельчайшие части и потом собирать его обратно — чуть лучше, чем он был. К тридцати годам его имя уже знали в Каролинском институте. Ему принадлежали работы по ферментам, способным «переписывать» поведение клеточных рецепторов.</p>
+      <p>Коллеги говорили, что у него лёгкий характер и хитрый прищур человека, который всегда на шаг впереди собеседника. Рост в сто восемьдесят сантиметров он умел превращать в аргумент: стоило ему встать в дверях лаборатории, и спор обычно заканчивался в его пользу. Рыжие волосы чуть касались воротника лабораторного халата, и студенты шутили, что именно поэтому его гипотезы такие «горячие». Он улыбался, отшучивался и в сорок с лишним всё ещё выглядел так, будто путает дату рождения в паспорте. Но за этой смазливой, почти мальчишеской внешностью пряталась редкая вещь: настоящая порядочность.</p>
+    </section>
+
+    <section id="g2">
+      <h2>II. Предложение из Минска</h2>
+      <p>Первое приглашение от Белорусской Федерации пришло, когда ему было тридцать девять. Молодое государство строило агрохимические комплексы и госпитали и обещало учёным всё: оборудование, свободу, деньги. Сандквист увидел шанс победить неурожаи и дешёвыми вакцинами защитить миллионы людей. Он согласился.</p>
+      <p>Три года он руководил совместной программой «Чистый колос». Именно тогда он впервые встретился с Родионио Величавым — лидером БФ. Тот говорил тихо, слушал внимательно и обращался к учёному по имени. Величавый умел быть очаровательным. Это и пугало больше всего.</p>
+    </section>
+
+    <section id="g3">
+      <h2>III. Бальзам Единства</h2>
+      <p>Правда открылась случайно. Сандквист заметил в отчётах по водоснабжению странную добавку, которую называли «Бальзамом Единства». Официально это был витаминный комплекс. На деле, как показал его собственный анализ, соединение связывалось с рецепторами в префронтальной коре и мягко приглушало склонность к сомнению и спору. Человек не терял разум, но переставал хотеть возражать.</p>
+      <p>В тот вечер Элиас долго сидел в пустой лаборатории и смотрел на пробирку. Основой «Бальзама» были его собственные ранние разработки. Власть Величавого росла не только на страхе и пропаганде. Она росла на химии, к которой он сам приложил руку.</p>
+      <p>Он не стал устраивать скандал. Он сделал то, что умел лучше всего: улыбнулся на очередном приёме, пожал руку, подписал бумаги и спокойно улетел «в отпуск» в тогда ещё свободный Стокгольм. Больше в БФ он не вернулся.</p>
+    </section>
+
+    <section id="g4">
+      <h2>IV. «Диссонанс»</h2>
+      <p>Оружием Сандквиста стало не оружие в привычном смысле. Он отказался от яда, вируса и всего, что убивает. Вместе с небольшой командой единомышленников он создал фермент-нейтрализатор, который получил рабочее название <em>«Диссонанс»</em>. Он разрушает связь «Бальзама» с рецепторами и возвращает человеку способность сомневаться, спорить и выбирать.</p>
+      <p>Сложнее всего было доставить его туда, где он нужен. Элиас разработал стабильную форму для водопроводных систем, а затем и «спящие» капсулы для пищевых цепочек, которые активируются только в присутствии «Бальзама». Для здорового организма они безвредны. На страны БФ они действуют, как рассвет на сонный город: медленно, но необратимо.</p>
+      <p>Элиас понимает: это не мгновенная победа. Одним уколом тирана не свергнуть. Но каждый человек, снова научившийся говорить «нет», — это трещина в стене, которую Родионио Величавый строил годами.</p>
+    </section>
+
+    <div class="demo">
+<h3>Проверьте, как действует «Диссонанс»</h3>
+<p>Двадцать четыре жителя под действием «Бальзама» согласны со всем.</p>
+<div id="fx" aria-hidden="true"><span id="flask">⚗️</span><span id="sfx"></span></div>
+<div id="crowd" aria-hidden="true"></div>
+<p id="count" aria-live="polite">Могут возразить: 0 из 24</p>
+<button id="go">Выпустить «Диссонанс»</button>
+</div>
+<section id="g5">
+      <h2>V. Новые вершины</h2>
+      <p>Сегодня Сандквисту пятьдесят один. Он по-прежнему работает по четырнадцать часов, пьёт слишком много кофе и всё так же хитро щурится, когда ему говорят, что задача невыполнима. Разведка БФ давно внесла его в список «опасных», а в закрытых докладах его называют «рыжим врачом». Он только пожимает плечами: «Врачом — это ещё куда ни шло».</p>
+      <p>Сейчас он работает над следующим поколением «Диссонанса» — версией, способной распространяться самостоятельно, от человека к человеку, как добрая новость. Он не уверен, что успеет. Но он знает: наука не обязана служить тем, кто платит. Она обязана служить тем, кто живёт.</p>
+    </section>
+
+    <blockquote>
+      «Только спасая жизни других, я по-настоящему чувствую себя человеком. А вы чувствуете себя человеком только тогда, когда отнимаете жизни других?»
+      <footer>— Элиас Сандквист</footer>
+    </blockquote>
+  </article>
+<aside><details open><summary>Справка</summary><dl>
+        <div><dt>Имя</dt><dd>Элиас Сандквист</dd></div>
+        <div><dt>Возраст</dt><dd>51 год</dd></div>
+        <div><dt>Страна</dt><dd>Швеция</dd></div>
+        <div><dt>Профессия</dt><dd>Биохимик, фермент-инженер</dd></div>
+        <div><dt>Проект в БФ</dt><dd>«Чистый колос»</dd></div>
+        <div><dt>Главный противник</dt><dd>Родионио Величавый</dd></div>
+        <div><dt>Разработка</dt><dd>«Диссонанс» — нейтрализатор «Бальзама Единства»</dd></div>
+        <div><dt>Характер</dt><dd>Хитрый, обаятельный, благородный</dd></div>
+      </dl></details>
+<p class="note">Вымышленная история. Персонажи и события придуманы.</p></aside></main>
+<div class="band"></div>
+<footer>Элиас Сандквист · вымышленный персонаж · Белорусская Федерация — художественный мир</footer>
+<script>
+const $=q=>document.querySelector(q),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+const label=()=>$('#theme').textContent=isDark()?'Светлый день':'Полярная ночь';
+try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
+label();
+$('#theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()};
+const c=$('canvas'),x=c.getContext('2d');let snow=!calm;
+const fl=Array.from({length:70},()=>[Math.random(),Math.random(),1+Math.random()*2.2]);
+const sl=()=>$('#snow').textContent=snow?'Остановить снег':'Пустить снег';
+(function draw(){const w=c.width=c.clientWidth,h=c.height=c.clientHeight;x.fillStyle='#fff9';
+for(const f of fl){if(snow){f[1]=(f[1]+f[2]/2200)%1}x.beginPath();x.arc(f[0]*w+Math.sin(f[1]*20)*8,f[1]*h,f[2],0,7);x.fill()}
+requestAnimationFrame(draw)})();
+sl();$('#snow').onclick=()=>{snow=!snow;sl()};
+const links=[...document.querySelectorAll('nav a')],secs=[...document.querySelectorAll('section')];
+function scroll(){const m=root.scrollHeight-innerHeight;$('#bar').style.width=(m>0?scrollY/m*100:0)+'%';
+let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
+addEventListener('scroll',scroll,{passive:true});scroll();
+const words=['нет','почему?','а если…','не согласен','докажите','я подумаю'];let timers=[],last=0,audio,out;
+const flask=$('#flask'),sfx=$('#sfx'),later=(f,ms)=>timers.push(setTimeout(f,ms));
+function sound(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();
+const t=audio.currentTime;out=audio.createGain();out.connect(audio.destination);
+for(let i=0;i<14;i++){const o=audio.createOscillator(),g=audio.createGain(),s=t+i*.09,f=180+Math.random()*320;
+o.frequency.setValueAtTime(f,s);o.frequency.exponentialRampToValueAtTime(f*2.5,s+.08);
+g.gain.setValueAtTime(.2,s);g.gain.exponentialRampToValueAtTime(.001,s+.09);
+o.connect(g);g.connect(out);o.start(s);o.stop(s+.1)}
+const b=audio.createBuffer(1,audio.sampleRate,audio.sampleRate),d=b.getChannelData(0);
+for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const n=audio.createBufferSource(),h=audio.createBiquadFilter(),g=audio.createGain();n.buffer=b;h.type='highpass';h.frequency.value=3000;
+g.gain.setValueAtTime(.15,t+1);g.gain.exponentialRampToValueAtTime(.001,t+1.9);
+n.connect(h);h.connect(g);g.connect(out);n.start(t+1);n.stop(t+1.9)}catch(e){}}
+const crowd=$('#crowd');crowd.innerHTML='<span>да</span>'.repeat(24);const p=[...crowd.children];let done=false;
+const count=n=>$('#count').textContent='Могут возразить: '+n+' из 24';
+$('#go').onclick=()=>{timers.forEach(clearTimeout);timers=[];if(out)out.disconnect();
+flask.className='';flask.textContent='⚗️';sfx.textContent='';
+if(done){p.forEach(e=>{e.textContent='да';e.className=''});count(0);$('#go').textContent='Выпустить «Диссонанс»'}
+else{sound();sfx.textContent='буль…';
+if(!calm){flask.className='boil';for(let i=0;i<12;i++){const b=document.createElement('i'),r=5+Math.random()*9;b.style.cssText=`width:${r}px;height:${r}px;left:${Math.random()*100}%;animation-delay:${i*.09}s`;flask.append(b)}}
+later(()=>sfx.textContent='буль… буль-буль…',500);later(()=>sfx.textContent='пш-ш-ш-ш!',1000);
+later(()=>{flask.className='';sfx.textContent='Колба подействовала'},1900);
+let k;do{k=8+Math.floor(Math.random()*14)}while(k===last);last=k;
+[...p].sort(()=>Math.random()-.5).slice(0,k).forEach((e,i)=>later(()=>{e.textContent=words[i%6];e.className='free';count(i+1)},2000+(calm?0:i*220)));
+$('#go').textContent='Начать заново'}
+done=!done};
+if(innerWidth<860)$('details').open=false;
+</script></body></html>
