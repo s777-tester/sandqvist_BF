@@ -26,7 +26,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--
 nav div{display:flex;justify-content:center;gap:8px;padding:10px}
 nav a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);text-decoration:none}
 nav a.on{background:var(--green);color:var(--bg)}
-#bar{position:absolute;left:0;bottom:-2px;height:3px;background:var(--gold);width:0}
+#bar{position:absolute;left:0;bottom:-2px;height:3px;background:var(--gold);width:100%;transform-origin:0 50%;transform:scaleX(0)}
 main{display:grid;gap:40px;padding-top:36px;padding-bottom:50px}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) 280px}aside{position:sticky;top:90px;align-self:start}}
 h2{font-weight:500;font-size:1.9rem;line-height:1.25;color:var(--red);margin:44px 0 12px}
@@ -128,17 +128,25 @@ const label=()=>$('#theme').textContent=isDark()?'Светлый день':'По
 try{const t=localStorage.getItem('theme');if(t)root.dataset.theme=t}catch(e){}
 label();
 $('#theme').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}label()};
-const c=$('canvas'),x=c.getContext('2d');let snow=!calm;
+const c=$('canvas'),x=c.getContext('2d');let snow=!calm,seen=true,raf=0,prev=0,w=0,h=0;
 const fl=Array.from({length:70},()=>[Math.random(),Math.random(),1+Math.random()*2.2]);
 const sl=()=>$('#snow').textContent=snow?'Остановить снег':'Пустить снег';
-(function draw(){const w=c.width=c.clientWidth,h=c.height=c.clientHeight;x.fillStyle='#fff9';
-for(const f of fl){if(snow){f[1]=(f[1]+f[2]/2200)%1}x.beginPath();x.arc(f[0]*w+Math.sin(f[1]*20)*8,f[1]*h,f[2],0,7);x.fill()}
-requestAnimationFrame(draw)})();
-sl();$('#snow').onclick=()=>{snow=!snow;sl()};
-const links=[...document.querySelectorAll('nav a')],secs=[...document.querySelectorAll('section')];
-function scroll(){const m=root.scrollHeight-innerHeight;$('#bar').style.width=(m>0?scrollY/m*100:0)+'%';
-let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)k=i});links.forEach((a,i)=>a.classList.toggle('on',i===k))}
-addEventListener('scroll',scroll,{passive:true});scroll();
+function paint(){x.clearRect(0,0,w,h);x.beginPath();
+for(const f of fl){const px=f[0]*w+Math.sin(f[1]*20)*8,py=f[1]*h;x.moveTo(px+f[2],py);x.arc(px,py,f[2],0,7)}x.fill()}
+function draw(t){const dt=prev?Math.min(t-prev,50):0;prev=t;
+for(const f of fl)f[1]=(f[1]+f[2]*dt/36700)%1;paint();raf=requestAnimationFrame(draw)}
+function run(){cancelAnimationFrame(raf);prev=0;if(snow&&seen&&!document.hidden)raf=requestAnimationFrame(draw)}
+new ResizeObserver(()=>{const d=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);x.fillStyle='#fff9';paint()}).observe(c);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;run()}).observe(c);
+document.addEventListener('visibilitychange',run);
+sl();run();$('#snow').onclick=()=>{snow=!snow;sl();run()};
+const links=[...document.querySelectorAll('nav a')],secs=[...document.querySelectorAll('section')],bar=$('#bar');
+let tops=[],max=1,cur=-1,wait=false;
+function update(){wait=false;bar.style.transform=`scaleX(${max>0?Math.min(scrollY/max,1):0})`;
+let k=0;tops.forEach((y,i)=>{if(y-scrollY<innerHeight*.4)k=i});if(k!==cur){cur=k;links.forEach((a,i)=>a.classList.toggle('on',i===k))}}
+function measure(){tops=secs.map(s=>s.getBoundingClientRect().top+scrollY);max=root.scrollHeight-innerHeight;update()}
+addEventListener('scroll',()=>{if(!wait){wait=true;requestAnimationFrame(update)}},{passive:true});
+new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);
 const words=['нет','почему?','а если…','не согласен','докажите','я подумаю'];let timers=[],last=0,audio,out;
 const flask=$('#flask'),sfx=$('#sfx'),later=(f,ms)=>timers.push(setTimeout(f,ms));
 function sound(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();
