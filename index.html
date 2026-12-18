@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brawl Draft: баны и пики</title>
+<meta name="claude:search" content="Доска драфта для Brawl Stars (режим Ranked): выбираете карту, затем две команды по очереди банят и выбирают бравлеров. Шесть режимов Ranked с картами, плитки бравлеров, поиск. Готовый драфт сохраняется одним PNG. Ещё называют: ban/pick, draft simulator, симулятор драфта.">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f2f6;--pn:#fff;--p2:#eceef4;--ln:#dcdfe8;--tx:#151824;--mu:#687086;--blue:#2f6bff;--red:#e5384c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f14;--pn:#161a22;--p2:#1e232d;--ln:#2a303c;--tx:#eceff5;--mu:#8d94a7;--blue:#5b92ff;--red:#ff5a6c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f14;--pn:#161a22;--p2:#1e232d;--ln:#2a303c;--tx:#eceff5;--mu:#8d94a7;--blue:#5b92ff;--red:#ff5a6c;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0;padding:0}
+body{font:400 14px/1.4 Onest,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;border:1px solid var(--ln);background:var(--pn);padding:8px 14px;border-radius:10px;font-weight:600}
+button:hover:not(:disabled){border-color:var(--mu)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pri{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+select,input[type=text]{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:8px 10px}
+header,main{max-width:1200px;margin:0 auto;padding-left:16px;padding-right:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:16px}
+h1{font-size:21px;font-weight:800;letter-spacing:-.3px}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mu)}
+main{display:grid;gap:12px;padding-top:12px;padding-bottom:32px}
+.board{display:grid;gap:12px;grid-template:"c c" auto "b r" auto/1fr 1fr}
+.team,.center,.picker{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px}
+.blue{grid-area:b;--c:var(--blue)}.red{grid-area:r;--c:var(--red)}.center{grid-area:c}
+.team input{width:100%;border:0;background:none;padding:0 0 8px;font:800 17px Onest,system-ui,sans-serif;color:var(--c)}
+.lb{color:var(--mu);font-size:12px;margin:8px 0 6px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.row.bans{width:78%}
+.slot{position:relative;aspect-ratio:1;border-radius:12px;background:var(--p2);border:2px dashed var(--ln);overflow:hidden}
+.slot.ban{border-radius:9px}
+.slot.f{border:2px solid var(--c)}
+.slot.ban.f{border-color:var(--ln)}
+.slot.on{border:2px solid var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.slot.ban .av{filter:grayscale(1);opacity:.5}
+.slot.ban.f::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 47%,var(--red) 47%,var(--red) 53%,transparent 53%)}
+.nm{position:absolute;inset:auto 0 0;font-size:9px;text-align:center;background:#000a;color:#fff;padding:1px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av{display:grid;place-items:center;width:100%;height:100%;color:#fff;font-weight:800;font-size:clamp(12px,3.4vw,22px);background:linear-gradient(150deg,hsl(var(--h) 70% 52%),hsl(calc(var(--h) + 35) 68% 38%))}
+.center{display:flex;gap:12px;align-items:center}
+.mw{width:42%;flex:none}.info{flex:1;display:grid;gap:8px}
+.md{color:var(--mu);font-weight:600}
+.ph{background:var(--p2);border-radius:10px;padding:8px 10px;font-weight:600}
+.map{display:grid;place-content:center;gap:4px;text-align:center;aspect-ratio:16/10;border-radius:12px;color:#fff;overflow:hidden;line-height:1.15;font-size:15px;padding:4px;background:linear-gradient(150deg,hsl(var(--h) 60% 46%),hsl(calc(var(--h) + 40) 58% 32%))}
+.map i{font-style:normal;font-size:2.4em;line-height:1}
+.map b{font-weight:800}
+.map.empty{background:var(--p2);color:var(--mu);border:2px dashed var(--ln)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}
+.tab{white-space:nowrap;border-radius:999px;padding:6px 12px;font-size:13px}
+.tab.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+#q{width:100%;margin-bottom:10px}
+.grid{display:grid;gap:8px}
+.grid.b{grid-template-columns:repeat(auto-fill,minmax(68px,1fr))}
+.grid.m{grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+.it{padding:0;overflow:hidden;border-radius:12px;background:var(--p2);font-size:11px;text-align:center}
+.it .av{aspect-ratio:1;height:auto;font-size:20px}
+.it .t{display:block;padding:4px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .map{border-radius:0;aspect-ratio:4/3;font-size:12px}
+.av{position:relative}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mi{width:1.25em;height:1.25em;vertical-align:-.25em;object-fit:contain}
+.map.im{display:block;aspect-ratio:auto;padding:0;background:#0b0c10}
+.map.im img{display:block;width:100%;aspect-ratio:1/1.1;object-fit:contain}
+.map.im b{display:block;padding:5px 6px;font-size:.85em}
+.tg{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--mu);white-space:nowrap;font-size:13px}
+.it.add{display:grid;place-items:center;min-height:64px;padding:8px;color:var(--mu);border-style:dashed;font-size:12px}
+.mu{color:var(--mu)}
+@media(min-width:900px){
+.board{grid-template:"b c r" auto/1fr 300px 1fr}
+.center{flex-direction:column;align-items:stretch;text-align:center}
+.mw{width:auto}.map{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Brawl Draft</h1>
+<div class="act">
+<label>Банов на команду <select id="nb"><option>1</option><option>2</option><option selected>3</option></select></label>
+<button id="undo">Отменить</button><button id="rst">Сбросить</button><button id="png" class="pri">Скачать PNG</button>
+</div>
+</header>
+<main>
+<section class="board">
+<div class="team blue"><input id="blueN" type="text" value="Синие" aria-label="Название команды"><div class="lb">Баны</div><div class="row bans" id="blueB"></div><div class="lb">Пики</div><div class="row" id="blueP"></div></div>
+<div class="center"><div class="mw" id="mp"></div><div class="info"><div class="md" id="md"></div><div class="ph" id="ph"></div></div></div>
+<div class="team red"><input id="redN" type="text" value="Красные" aria-label="Название команды"><div class="lb">Баны</div><div class="row bans" id="redB"></div><div class="lb">Пики</div><div class="row" id="redP"></div></div>
+</section>
+<section class="picker">
+<input id="q" type="text" autocomplete="off">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+</main>
+<footer class="mu" style="font-size:12px;text-align:center;padding:0 16px 24px">Неофициальный фан-проект: не связан с Supercell и не одобрен ею. Данные и изображения предоставлены Brawlify.</footer>
+<script>
+const B="Shelly:0,Colt:1,Bull:2,Brock:3,Rico:4,Spike:5,Barley:6,Jessie:7,Nita:8,Dynamike:9,El Primo:10,Mortis:11,Crow:12,Poco:13,Bo:14,Piper:15,Pam:16,Tara:17,Darryl:18,Penny:19,Frank:20,Gene:21,Tick:22,Leon:23,Rosa:24,Carl:25,Bibi:26,8-Bit:27,Sandy:28,Bea:29,Emz:30,Mr. P:31,Max:32,Jacky:34,Gale:35,Nani:36,Sprout:37,Surge:38,Colette:39,Amber:40,Lou:41,Byron:42,Edgar:43,Ruffs:44,Stu:45,Belle:46,Squeak:47,Grom:48,Buzz:49,Griff:50,Ash:51,Meg:52,Lola:53,Fang:54,Eve:56,Janet:57,Bonnie:58,Otis:59,Sam:60,Gus:61,Buster:62,Chester:63,Gray:64,Mandy:65,R-T:66,Willow:67,Maisie:68,Hank:69,Cordelius:70,Doug:71,Pearl:72,Chuck:73,Charlie:74,Mico:75,Kit:76,Larry & Lawrie:77,Melodie:78,Angelo:79,Draco:80,Lily:81,Berry:82,Clancy:83,Moe:84,Kenji:85,Shade:86,Juju:87,Meeple:89,Ollie:90,Lumi:91,Finx:92,Jae-Yong:93,Kaze:94,Alli:95,Trunk:96,Mina:97,Ziggy:98,Pierce:99,Gigi:100,Glowy:101,Sirius:102,Najia:103,Damian:104,Starr Nova:105,Bolt:106,Nori:107,Wendy:108,Cosmo:109,Vince:110,Thunder Frogs:111,Rey:112,Ruby:113";
+const M={"Gem Grab":"Hard Rock Mine:7,Crystal Arcade:8,Deathcap Trap:9,Gem Fort:10,Undermine:11,Double Swoosh:115,Rustic Arcade:343,Open Space:499,Lilygear Lake:931,Local Restaurants:932,On a Roll:1026,Storage Sector:1027,Whisper Vale:1051,Extreme Nonchalance:1052,ATLAS:1089,Afterparty:1090,Railroad Robbery:1123,Snake Pit:1171,Fortress Fall:1172,Picturesque:1208,Satomi Springs:1209,Ancestral Roots:1246,Bottom Two:1274,Let Me Dance:1275,Dungeon Train:1332,Emotional Detachment:1387,Don’t Leaf Me:1388,Ravenous Rapids:1389",
+"Brawl Ball":"Backyard Bowl:24,Triple Dribble:25,Pinhole Punt:26,Sneaky Fields:50,Super Beach:51,Pinball Dreams:118,Center Stage:132,Beach Ball:143,Sunny Soccer:144,Priceless Cactus:928,Rooftop Runners:929,Grass Knot:1020,Spiraling Out:1021,Sidetrack:1053,Match 1123581321:1054,Flute Chutes:1093,Grab the Moment:1094,Singed Earth:1167,Nutmeg:1168,Goalies:1204,No Good Deed:1205,Bustling Business:1270,Deadlock:1271,In Demand:1330,Pump It Up:1331,Human Nature:1378,Passing Through:1379,Front Tackle:1380",
+"Heist":"Kaboom Canyon:18,Safe Zone:19,Hot Potato:53,Bridge Too Far:72,Pit Stop:137,GG 2.0:900,Plain Text:933,Subway Turfers:1024,Zip Zap Zoom:1062,Corner Cave:1063,All Things Wicked:1098,Photic Doom:1099,Aridity:1169,Quintillion:1170,Tuning Fork:1206,Perpetual Motion:1207,Eating Good!:1245,Hot Tubs:1272,Jedna:1273,Printstream:1384,Fires Across:1385,On the Lookout:1386",
+"Hot Zone":"Open Business:292,Parallel Plays:293,Ring of Fire:300,Dueling Beetles:306,Open Zone:527,Fishing Bed:927,Abracadabra:1022,In the Liminal:1023,Playmaker:1057,Just Another Race To Anywhere:1091,Back Shuffle:1092,Zone Splitting:1125,Ticket to Die:1126,Tax Evasion:1165,The Seven Pillars of Humanity:1166,Golden Bay:1202,Hyacinth House:1203,Reach for the Stars:1268,Under Pressure:1269,Tread Carefully:1329,Framework:1381,Sectioned:1382,Sunken harbor:1383",
+"Knockout":"Goldarm Gulch:367,Belle’s Rock:368,Deep End:429,Flaring Phoenix:440,Flowing Springs:502,New Perspective:528,Out in the Open:548,Healthy Middle Ground:581,New Horizons:703,Four Levels:734,H for...:882,Double Decker:1018,Streets with No Name:1019,Think Ahead:1058,Call of the Water:1059,Party for You:1095,A Ballad About Minced Cutlets:1096,Chivalry:1127,Konnakol:1173,Pinned Down:1179,Opening Move:1210,Crab Claws:1211,Please Remain Standing:1247,Jungle Top:1276,Leaping Dogs:1277,Stroke of Luck:1333,Sound Waves:1390,Dry Run:1391,Pincer Movement:1392",
+"Bounty":"Shooting Star:5,Hideout:22,Layer Cake:82,Dry Season:83,No Excuses:295,Don’t turn around:553,Side by Side:554,Brace for Impact:935,Starrburst:1067,Wall Hugging:1175,Choral Chambers:1176,Watermelons:1219,Hit and Run:1220,Supercut:1287,Tasty Berry:1288,Alchemy:1336,Endothermic Shift:1393,Eye of the Beholder:1394,Sudden Movements:1395"};
+const MI={"Gem Grab":["💎",285,0],"Brawl Ball":["⚽",205,5],"Heist":["💰",335,2],"Hot Zone":["🔥",8,17],"Knockout":["🥊",38,20],"Bounty":["⭐",150,3]};
+const $=i=>document.getElementById(i);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const mono=n=>{const w=n.split(/[^\p{L}\p{N}]+/u).filter(Boolean);return(w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase()};
+const kv=s=>s.split(",").map(x=>{const i=x.lastIndexOf(":");return[x.slice(0,i),+x.slice(i+1)]});
+let brawlers=kv(B).map(([n,i])=>({n,h:hue(n),id:16e6+i,img:`https://cdn.brawlify.com/brawlers/borderless/${16e6+i}.png`})).sort((a,b)=>a.n.localeCompare(b.n)),
+ maps=Object.entries(M).flatMap(([mode,l])=>kv(l).map(([n,i])=>({n,mode,img:`https://cdn.brawlify.com/maps/regular/${15e6+i}.png`}))),S,H=[],tab=null,dl=null;
+
+const seq=()=>{const n=+$("nb").value,s=[];for(let i=0;i<n;i++)s.push(["ban","blue"],["ban","red"]);["blue","red","red","blue","blue","red"].forEach(t=>s.push(["pick",t]));return s};
+const cur=()=>S.map&&seq()[S.step];
+const av=b=>`<span class="av" style="--h:${b.h}">${b.img?`<img src="${esc(b.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-f="${esc(mono(b.n))}">`:esc(mono(b.n))}</span>`;
+const mp=m=>{const[i,h]=MI[m.mode]||["🗺️",220];return m.img?`<span class="map im"><img src="${esc(m.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-f=""><b>${esc(m.n)}</b></span>`:`<span class="map" style="--h:${h}"><i>${i}</i><b>${esc(m.n)}</b></span>`};
+const slot=(b,k,on)=>`<div class="slot ${k}${b?" f":""}${on?" on":""}">${b?av(b)+(k=="pick"?`<span class="nm">${esc(b.n)}</span>`:""):""}</div>`;
+
+function render(){
+ const st=cur(),nb=+$("nb").value,raw=$("q").value.trim(),q=raw.toLowerCase();
+ for(const t of["blue","red"]){
+  const on=(k,i)=>st&&st[0]==k&&st[1]==t&&S[k+"s"][t].length==i;
+  $(t+"B").innerHTML=Array.from({length:nb},(_,i)=>slot(S.bans[t][i],"ban",on("ban",i))).join("");
+  $(t+"P").innerHTML=[0,1,2].map(i=>slot(S.picks[t][i],"pick",on("pick",i))).join("");
+ }
+ $("mp").innerHTML=S.map?mp(S.map):'<span class="map empty"><b>Карта не выбрана</b></span>';
+ $("md").innerHTML=S.map?mi(S.map.mode)+" "+esc(S.map.mode):"";
+ $("ph").innerHTML=!S.map?"Сначала выберите карту":st?`<b style="color:var(--${st[1]})">${esc($(st[1]+"N").value)}</b> ${st[0]=="ban"?"банит":"выбирает"}`:"Драфт завершён";
+ $("png").disabled=!S.map;$("undo").disabled=!H.length;
+ $("q").placeholder=S.map?"Поиск бравлера":"Поиск карты";
+ const g=$("grid"),T=$("tabs");
+ if(!S.map){
+  T.innerHTML=["Все",...Object.keys(M)].map(m=>`<button class="tab${(tab||"Все")==m?" on":""}" data-t="${m}">${mi(m)} ${m}</button>`).join("")+(maps.some(m=>m.off)?`<label class="tg"><input type="checkbox" id="ina"${inact?" checked":""}> с неактивными</label>`:"");
+  g.className="grid m";
+  const l=maps.map((m,i)=>[m,i]).filter(([m])=>(inact||!m.off)&&(!tab||m.mode==tab)&&m.n.toLowerCase().includes(q));
+  g.innerHTML=l.map(([m,i])=>`<button class="it" data-m="${i}">${mp(m)}</button>`).join("")
+   +(q&&tab&&!l.some(([m])=>m.n.toLowerCase()==q)?`<button class="it add" data-am="1">+ Добавить «${esc(raw)}» в ${tab}</button>`:"")
+   ||'<p class="mu">Ничего не найдено. Откройте вкладку режима, чтобы добавить свою карту.</p>';
+ }else{
+  T.innerHTML="";g.className="grid b";
+  const u=new Set([...S.bans.blue,...S.bans.red,...S.picks.blue,...S.picks.red].map(b=>b.n)),
+   l=brawlers.filter(b=>b.n.toLowerCase().includes(q));
+  g.innerHTML=l.map(b=>`<button class="it" data-b="${esc(b.n)}"${u.has(b.n)||!st?" disabled":""}>${av(b)}<span class="t">${esc(b.n)}</span></button>`).join("")
+   +(q&&!brawlers.some(b=>b.n.toLowerCase()==q)?`<button class="it add" data-ab="1">+ Добавить «${esc(raw)}»</button>`:"");
+ }
+}
+function reset(){S={map:null,bans:{blue:[],red:[]},picks:{blue:[],red:[]},step:0};H=[];$("q").value="";render()}
+
+$("grid").onclick=e=>{
+ const c=e.target.closest(".it");if(!c)return;
+ const raw=$("q").value.trim();
+ if(c.dataset.ab){brawlers.push({n:raw,h:hue(raw)});brawlers.sort((a,b)=>a.n.localeCompare(b.n))}
+ else if(c.dataset.am){maps.push({n:raw,mode:tab})}
+ else if(c.dataset.m!=null){H.push(JSON.stringify(S));S.map=maps[+c.dataset.m];$("q").value=""}
+ else if(c.dataset.b){const st=cur();if(!st)return;H.push(JSON.stringify(S));(st[0]=="ban"?S.bans:S.picks)[st[1]].push(brawlers.find(b=>b.n==c.dataset.b));S.step++}
+ render();
+};
+$("tabs").onclick=e=>{const t=e.target.closest(".tab");if(t){tab=t.dataset.t=="Все"?null:t.dataset.t;render()}};
+$("q").oninput=render;
+$("blueN").oninput=$("redN").oninput=render;
+$("undo").onclick=()=>{if(H.length){S=JSON.parse(H.pop());render()}};
+$("rst").onclick=$("nb").onchange=reset;
+
+/* Экспорт: весь драфт одной PNG-картинкой */
+async function exp(){
+ const cs=getComputedStyle(document.documentElement),V=n=>cs.getPropertyValue(n).trim(),
+  f=(w,s)=>`${w} ${s}px Onest,system-ui,sans-serif`,W=1600,cv=document.createElement("canvas");
+ cv.width=W;cv.height=600;
+ const x=cv.getContext("2d");
+ try{await document.fonts.load(f(800,40))}catch{}
+ const li=u=>new Promise(r=>{const i=new Image();i.crossOrigin="anonymous";i.referrerPolicy="no-referrer";i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u+(u.includes("?")?"&":"?")+"cors=1"}),
+  IM=new Map(),MP=S.map.img?await li(S.map.img):null;
+ await Promise.all([...S.picks.blue,...S.picks.red,...S.bans.blue,...S.bans.red].filter(b=>b.img).map(async b=>IM.set(b.n,await li(b.img))));
+ const rr=(a,b,w,h,r)=>{x.beginPath();x.roundRect(a,b,w,h,r)},
+  lg=(a,b,w,h,c1,c2)=>{const g=x.createLinearGradient(a,b,a+w,b+h);g.addColorStop(0,c1);g.addColorStop(1,c2);return g},
+  tx=(t,a,b,fo,c,al,mw)=>{x.font=fo;x.fillStyle=c;x.textAlign=al||"left";x.textBaseline="alphabetic";x.fillText(t,a,b,mw)},
+  tile=(b,a,c,s,gray)=>{
+   rr(a,c,s,s,s*.13);x.fillStyle=lg(a,c,s,s,`hsl(${b.h} ${gray?0:70}% 52%)`,`hsl(${b.h+35} ${gray?0:68}% 38%)`);x.fill();
+   const im=IM.get(b.n);
+   if(im){x.save();rr(a,c,s,s,s*.13);x.clip();if(gray)x.filter="grayscale(1)";x.drawImage(im,a,c,s,s);x.restore()}
+   else{x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";x.font=f(800,s*.3);x.fillText(mono(b.n),a+s/2,c+s/2)}
+   if(gray){rr(a,c,s,s,s*.13);x.fillStyle="#0009";x.fill()}
+  };
+ x.fillStyle=V("--bg");x.fillRect(0,0,W,600);
+ const[ic,mh]=MI[S.map.mode]||["🗺️",220];
+ if(MP){const h=330,w=h*MP.width/MP.height;x.save();rr(800-w/2,40,w,h,18);x.fillStyle="#0b0c10";x.fill();x.clip();x.drawImage(MP,800-w/2,40,w,h);x.restore();tx(S.map.n,800,402,f(800,34),V("--tx"),"center",420);tx(S.map.mode,800,440,f(600,22),V("--mu"),"center")}else{
+ rr(600,40,400,250,22);x.fillStyle=lg(600,40,400,250,`hsl(${mh} 60% 46%)`,`hsl(${mh+40} 58% 32%)`);x.fill();
+ x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff";
+ x.font="92px system-ui,sans-serif";x.fillText(ic,800,128);
+ x.font=f(800,36);x.fillText(S.map.n,800,242,370);
+ tx(S.map.mode,800,340,f(600,24),V("--mu"),"center")}
+ tx("Brawl Draft",800,540,f(600,18),V("--mu"),"center");
+ for(const[t,x0]of[["blue",40],["red",1040]]){
+  const c=V("--"+t),ix=x0+30;
+  rr(x0,40,520,520,22);x.fillStyle=V("--pn");x.fill();x.lineWidth=2;x.strokeStyle=V("--ln");x.stroke();
+  tx($(t+"N").value,ix,100,f(800,38),c,"left",460);
+  tx("Пики",ix,146,f(600,18),V("--mu"));tx("Баны",ix,392,f(600,18),V("--mu"));
+  for(let i=0;i<3;i++){
+   const a=ix+i*160,b=S.picks[t][i];
+   rr(a,160,140,140,18);x.fillStyle=V("--p2");x.fill();
+   if(b){tile(b,a,160,140);rr(a,160,140,140,18);x.lineWidth=4;x.strokeStyle=c;x.stroke();tx(b.n,a+70,330,f(600,18),V("--tx"),"center",140)}
+  }
+  for(let i=0;i<+$("nb").value;i++){
+   const a=ix+i*112,b=S.bans[t][i];
+   rr(a,408,96,96,14);x.fillStyle=V("--p2");x.fill();
+   if(b){tile(b,a,408,96,1);x.strokeStyle=V("--red");x.lineWidth=6;x.lineCap="round";x.beginPath();x.moveTo(a+14,408+82);x.lineTo(a+82,408+14);x.stroke()}
+  }
+ }
+ const bl=await new Promise(r=>cv.toBlob(r,"image/png")),
+  name="draft-"+S.map.n.replace(/[^\p{L}\p{N}]+/gu,"_")+".png";
+ if(dl){try{await dl.save({filename:name,data:bl});return}catch(e){if(e&&e.code=="declined")return}}
+ const u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4e3);
+}
+$("png").onclick=exp;
+
+try{window.claude?.use("downloads").then(d=>{dl=d},()=>{})}catch{}
+let inact=false,bad=0;
+const mi=m=>{const k=MI[m];return k?`<img class="mi" src="https://brawlify.com/images/game-modes/${48e6+k[2]}.png" alt="" referrerpolicy="no-referrer" data-f="${k[0]}">`:""},
+ tc=s=>s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s.&-])(\p{L})/gu,(_,p,c)=>p+c.toUpperCase()):s,
+ warn=t=>{const d=document.createElement("div");d.className="ph";d.textContent=t;document.querySelector("main").prepend(d)};
+addEventListener("error",e=>{const i=e.target;if(i.tagName=="IMG"&&i.dataset.f!=null){i.replaceWith(i.dataset.f);if(!i.classList.contains("mi")&&++bad==6)warn("Картинки Brawlify не загрузились: их блокирует сайт, CDN или среда, где открыта страница. Показаны плитки.")}},true);
+$("tabs").onchange=e=>{if(e.target.id=="ina"){inact=e.target.checked;render()}};
+reset();
+/* новые бравлеры: если API доступен, добавляем тех, кого ещё нет в списке */
+(async()=>{for(const h of["api.brawlapi.com","api.brawlify.com"])try{
+ const d=await(await fetch("https://"+h+"/v1/brawlers")).json();
+ for(const x of d.list)if(x.released===true&&!brawlers.some(b=>b.id==x.id)){const n=tc(x.name);brawlers.push({n,h:hue(n),id:x.id,img:"https://cdn.brawlify.com/brawlers/borderless/"+x.id+".png"})}
+ brawlers.sort((a,c)=>a.n.localeCompare(c.n));render();return
+}catch{}})();
+</script>
+</body>
+</html>
